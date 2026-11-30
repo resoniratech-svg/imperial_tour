@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -17,6 +17,58 @@ import {
   LuxuryPrivateIcon,
   GroupToursIcon
 } from '../../components/common/CategoryIcons';
+
+interface ShowcaseVideoCardProps {
+  src: string;
+}
+
+const ShowcaseVideoCard: React.FC<ShowcaseVideoCardProps> = ({
+  src,
+}) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPaused(false);
+    } else {
+      videoRef.current.pause();
+      setIsPaused(true);
+    }
+  };
+
+  return (
+    <div className="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_-15px_rgba(59,8,20,0.3)] border-2 border-amber-400/40 bg-slate-950 group">
+      <div
+        onClick={togglePlay}
+        className="relative w-full aspect-video bg-black overflow-hidden flex items-center justify-center cursor-pointer select-none"
+        title="Click to play or pause"
+      >
+        {/* Video Element without native controls */}
+        <video
+          ref={videoRef}
+          src={src}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover pointer-events-none"
+        />
+
+        {/* Floating Play Indicator when paused */}
+        {isPaused && (
+          <div className="absolute inset-0 bg-black/45 flex items-center justify-center z-10 transition-all">
+            <div className="w-14 h-14 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-2xl transform scale-110">
+              <Play className="w-6 h-6 ml-0.5 fill-current" />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 
 export const HomePage: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -586,54 +638,25 @@ export const HomePage: React.FC = () => {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-qatar-maroon/10 border border-qatar-maroon/25 text-qatar-maroon text-xs font-bold tracking-widest uppercase shadow-xs mb-3">
               <Video className="w-3.5 h-3.5 text-qatar-maroon" />
-              <span>Cinematic Experience • Qatar In Motion</span>
+              <span>Premier Destination Management</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Sailing the Turquoise Waters of Doha Bay
+              Explore Qatar in Motion
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 mx-auto mt-4 rounded-full" />
             <p className="text-sm sm:text-base text-slate-700 mt-4 leading-relaxed font-normal">
-              Experience the timeless harmony of Qatar’s maritime heritage and modern grandeur. Glide peacefully along the Corniche on a traditional handcrafted wooden dhow as the iconic West Bay skyline rises on the horizon.
+              Immerse yourself in Qatar’s golden desert dunes, crystal-clear coastal waters, and iconic Doha city landmarks—from timeless cultural heritage to the dazzling modern skyline.
             </p>
           </div>
 
-          {/* Luxury Video Cinema Container */}
-          <div className="relative rounded-3xl overflow-hidden shadow-[0_25px_60px_-15px_rgba(59,8,20,0.35)] border-2 border-amber-400/40 bg-slate-950 group">
-            {/* 4K Badge */}
-            <div className="absolute top-4 left-4 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs font-bold shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>4K Ultra HD • Traditional Dhow Heritage</span>
-            </div>
-
-            {/* Video Element */}
-            <video
-              src="/14326077_3840_2160_30fps.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              controls
-              className="w-full max-h-[640px] aspect-video object-cover rounded-3xl shadow-2xl"
-            >
-              Your browser does not support the video tag.
-            </video>
-
-            {/* Bottom Floating CTA Bar */}
-            <div className="p-6 sm:p-8 bg-slate-950 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/10">
-              <div className="space-y-1">
-                <span className="text-xs uppercase font-bold tracking-wider text-yellow-400">Authentic Qatari Journey</span>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold">Traditional Dhow Cruise & Skyline Tour</h3>
-                <p className="text-xs text-slate-300 max-w-lg">Private charters, sunset voyages with open buffet BBQ, and serene coastal sightseeing.</p>
-              </div>
-
-              <Link
-                to="/tours/dhow-cruise-tour"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-full shadow-xl transition transform hover:scale-105 active:scale-95 flex-shrink-0"
-              >
-                <span>Book Dhow Cruise</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+          {/* Luxury 6-Video Showcase: 3 Top, 3 Down (3x2 Grid) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <ShowcaseVideoCard src="/14326077_3840_2160_30fps.mp4" />
+            <ShowcaseVideoCard src="/qatar-experience-2.mp4" />
+            <ShowcaseVideoCard src="/qatar-experience-3.mp4" />
+            <ShowcaseVideoCard src="/qatar-experience-4.mp4" />
+            <ShowcaseVideoCard src="/qatar-experience-5.mp4" />
+            <ShowcaseVideoCard src="/qatar-experience-6.mp4" />
           </div>
 
           {/* Three Feature Highlights Under Video */}

@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Hide volume and three dots on HTML5 videos */
+video.no-sound-controls::-webkit-media-controls-volume-control-container,
+video.no-sound-controls::-webkit-media-controls-volume-slider,
+video.no-sound-controls::-webkit-media-controls-mute-button,
+video.no-sound-controls::-webkit-media-controls-overflow-button,
+video.no-sound-controls::-webkit-media-controls-overflow-menu-list,
+video.no-sound-controls::-internal-media-controls-overflow-button {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

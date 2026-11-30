@@ -24,12 +24,10 @@ const formatDateDisplay = (dateStr: string) => {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 };
 
-const getInitialDates = () => {
+const getInitialDate = () => {
   const now = new Date();
   const start = new Date(now);
   start.setDate(now.getDate() + 7);
-  const end = new Date(now);
-  end.setDate(now.getDate() + 14);
 
   const formatISO = (d: Date) => {
     const y = d.getFullYear();
@@ -38,10 +36,7 @@ const getInitialDates = () => {
     return `${y}-${m}-${day}`;
   };
 
-  return {
-    start: formatISO(start),
-    end: formatISO(end),
-  };
+  return formatISO(start);
 };
 
 export const BookingCheckoutPage: React.FC = () => {
@@ -53,13 +48,10 @@ export const BookingCheckoutPage: React.FC = () => {
   const { currentTour: tour, loading } = useSelector((state: RootState) => state.tours);
 
   // Form states initialized from URL or defaults
-  const initialDates = getInitialDates();
+  const initialDate = getInitialDate();
 
-  const [startDate, setStartDate] = useState<string>(
-    searchParams.get('startDate') || searchParams.get('date') || initialDates.start
-  );
-  const [endDate, setEndDate] = useState<string>(
-    searchParams.get('endDate') || initialDates.end
+  const [selectedDate, setSelectedDate] = useState<string>(
+    searchParams.get('date') || searchParams.get('startDate') || initialDate
   );
   const [guestsCount, setGuestsCount] = useState<number>(
     parseInt(searchParams.get('guests') || searchParams.get('passengers') || '2', 10)
@@ -74,8 +66,7 @@ export const BookingCheckoutPage: React.FC = () => {
     return Array.from({ length: Math.max(1, initialGuests) }, () => '18 Years');
   });
 
-  const startDateRef = useRef<HTMLInputElement>(null);
-  const endDateRef = useRef<HTMLInputElement>(null);
+  const dateRef = useRef<HTMLInputElement>(null);
 
   const handlePassengersChange = (newCount: number) => {
     const count = Math.max(1, Math.min(10, newCount));
@@ -171,7 +162,7 @@ export const BookingCheckoutPage: React.FC = () => {
     try {
       setSubmitting(true);
       const combinedRequests = [
-        `Dates: ${formatDateDisplay(startDate)} to ${formatDateDisplay(endDate)}`,
+        `Date: ${formatDateDisplay(selectedDate)}`,
         `Passengers: ${guestsCount} (${paxAges.map((a, i) => `Pax ${i + 1}: ${a}`).join(', ')})`,
         specialRequests ? `Special Requests: ${specialRequests}` : '',
       ]
@@ -180,7 +171,7 @@ export const BookingCheckoutPage: React.FC = () => {
 
       const res = await bookingService.createBooking({
         tourId: tour.id,
-        travelDate: startDate,
+        travelDate: selectedDate,
         numberOfGuests: guestsCount,
         customerName: fullName,
         customerEmail: email,
@@ -260,49 +251,25 @@ export const BookingCheckoutPage: React.FC = () => {
               {/* Selected Schedule & Passenger Demographics */}
               <div className="pt-2">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 items-start p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  {/* Start Date */}
+                  {/* Select Date */}
                   <div className="space-y-1 text-left">
                     <label className="text-xs font-semibold text-[#601934] block">
-                      Start Date
+                      Select Date
                     </label>
                     <div
-                      onClick={() => startDateRef.current?.showPicker?.() || startDateRef.current?.focus()}
+                      onClick={() => dateRef.current?.showPicker?.() || dateRef.current?.focus()}
                       className="relative flex items-center justify-between w-full bg-white text-slate-800 border border-slate-300 rounded px-3 py-2 text-xs font-medium shadow-sm cursor-pointer hover:border-[#601934] transition"
                     >
                       <span className="text-slate-800">
-                        {formatDateDisplay(startDate)}
+                        {formatDateDisplay(selectedDate)}
                       </span>
                       <Calendar className="w-4 h-4 text-slate-600 shrink-0 pointer-events-none" />
                       <input
-                        ref={startDateRef}
+                        ref={dateRef}
                         type="date"
-                        value={startDate}
+                        value={selectedDate}
                         min={new Date().toISOString().split('T')[0]}
-                        onChange={(e) => setStartDate(e.target.value)}
-                        className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
-                      />
-                    </div>
-                  </div>
-
-                  {/* End Date */}
-                  <div className="space-y-1 text-left">
-                    <label className="text-xs font-semibold text-[#601934] block">
-                      End Date
-                    </label>
-                    <div
-                      onClick={() => endDateRef.current?.showPicker?.() || endDateRef.current?.focus()}
-                      className="relative flex items-center justify-between w-full bg-white text-slate-800 border border-slate-300 rounded px-3 py-2 text-xs font-medium shadow-sm cursor-pointer hover:border-[#601934] transition"
-                    >
-                      <span className="text-slate-800">
-                        {formatDateDisplay(endDate)}
-                      </span>
-                      <Calendar className="w-4 h-4 text-slate-600 shrink-0 pointer-events-none" />
-                      <input
-                        ref={endDateRef}
-                        type="date"
-                        value={endDate}
-                        min={startDate || new Date().toISOString().split('T')[0]}
-                        onChange={(e) => setEndDate(e.target.value)}
+                        onChange={(e) => setSelectedDate(e.target.value)}
                         className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                       />
                     </div>
@@ -491,12 +458,8 @@ export const BookingCheckoutPage: React.FC = () => {
                   <span className="font-semibold text-slate-900 text-right max-w-[180px] truncate">{tour.title}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Start Date:</span>
-                  <span className="font-semibold text-slate-900">{formatDateDisplay(startDate)}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">End Date:</span>
-                  <span className="font-semibold text-slate-900">{formatDateDisplay(endDate)}</span>
+                  <span className="text-slate-500">Select Date:</span>
+                  <span className="font-semibold text-slate-900">{formatDateDisplay(selectedDate)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Passengers:</span>
