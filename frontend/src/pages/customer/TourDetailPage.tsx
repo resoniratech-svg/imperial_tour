@@ -94,6 +94,7 @@ export const TourDetailPage: React.FC = () => {
   }
 
   // Dynamic pricing calculation
+  const isCustomQuote = tour.pricingType === 'custom_quote';
   const pricingResult = calculateTourPrice(tour.pricingTiers, guestsCount);
 
   // Addon calculations
@@ -304,74 +305,102 @@ export const TourDetailPage: React.FC = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="font-serif text-2xl font-bold text-slate-900">
-                    Official Pricing Tiers
+                    {isCustomQuote ? 'Service Pricing & Quote' : 'Official Pricing Tiers'}
                   </h2>
                   <p className="text-xs text-slate-500 mt-1">
-                    All prices are official Qatar Tourism rates in Qatari Riyal (QAR).
+                    {isCustomQuote
+                      ? 'Rates depend on vehicle selection (Luxury SUV, Sedan, or VIP Van), pickup route, and duration.'
+                      : 'All prices are official Qatar Tourism rates in Qatari Riyal (QAR).'}
                   </p>
                 </div>
                 <span className="text-xs font-bold text-qatar-maroon bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
-                  {tour.pricingType === 'fixed_group' ? 'Fixed Group Package' : 'Per Person Rates'}
+                  {isCustomQuote
+                    ? 'Contact Us for Custom Quote'
+                    : tour.pricingType === 'fixed_group'
+                      ? 'Fixed Group Package'
+                      : 'Per Person Rates'}
                 </span>
               </div>
               <div className="w-16 h-1 bg-gold-500 rounded-full" />
 
-              <div className="overflow-x-auto pt-2">
-                <table className="w-full text-left text-xs border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
-                      <th className="py-3 px-4 font-bold uppercase tracking-wider">Group Size</th>
-                      <th className="py-3 px-4 font-bold uppercase tracking-wider">Rate (QAR)</th>
-                      <th className="py-3 px-4 font-bold uppercase tracking-wider">Pricing Type</th>
-                      <th className="py-3 px-4 font-bold uppercase tracking-wider text-right">Total for Tier</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {(tour.pricingTiers || []).map((tier) => {
-                      const isSingle = tier.minPersons === tier.maxPersons;
-                      const label = isSingle
-                        ? `${tier.minPersons} Person`
-                        : `${tier.minPersons}–${tier.maxPersons} Persons`;
-
-                      const isSelected = guestsCount >= tier.minPersons && guestsCount <= tier.maxPersons;
-
-                      return (
-                        <tr
-                          key={tier.id}
-                          className={`transition ${isSelected ? 'bg-gold-50/70 font-semibold text-slate-900' : 'text-slate-600 hover:bg-slate-50'}`}
-                        >
-                          <td className="py-3.5 px-4 flex items-center gap-2">
-                            {isSelected && <span className="w-2 h-2 rounded-full bg-gold-500" />}
-                            <span>{label}</span>
-                          </td>
-                          <td className="py-3.5 px-4 font-bold text-slate-900">
-                            {formatCurrency(tier.pricePerPerson)}
-                            {!tier.isTotal && ' / person'}
-                          </td>
-                          <td className="py-3.5 px-4">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${tier.isTotal ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}`}>
-                              {tier.isTotal ? 'Fixed Group Total' : 'Per Person'}
-                            </span>
-                          </td>
-                          <td className="py-3.5 px-4 text-right font-serif font-bold text-slate-900">
-                            {tier.isTotal
-                              ? formatCurrency(tier.pricePerPerson)
-                              : formatCurrency(tier.pricePerPerson * tier.minPersons)}
-                            {!isSingle && !tier.isTotal && ` to ${formatCurrency(tier.pricePerPerson * tier.maxPersons)}`}
-                          </td>
+              {isCustomQuote ? (
+                <div className="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2">
+                  <div className="space-y-1">
+                    <h3 className="font-serif text-base font-bold text-slate-900">
+                      Contact Us for Custom Quote
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Share your flight schedule, passenger count, or hourly chauffeur requirements and our Qatar concierge team will provide an instant tailored rate in QAR.
+                    </p>
+                  </div>
+                  <Link
+                    to={`/contact?subject=${encodeURIComponent(`Custom Quote Inquiry: ${tour.title}`)}&guests=${guestsCount}`}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-qatar-maroon hover:bg-qatar-maroon-dark text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow whitespace-nowrap transition"
+                  >
+                    <span>Get Custom Quote</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              ) : (
+                <>
+                  <div className="overflow-x-auto pt-2">
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
+                          <th className="py-3 px-4 font-bold uppercase tracking-wider">Group Size</th>
+                          <th className="py-3 px-4 font-bold uppercase tracking-wider">Rate (QAR)</th>
+                          <th className="py-3 px-4 font-bold uppercase tracking-wider">Pricing Type</th>
+                          <th className="py-3 px-4 font-bold uppercase tracking-wider text-right">Total for Tier</th>
                         </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {(tour.pricingTiers || []).map((tier) => {
+                          const isSingle = tier.minPersons === tier.maxPersons;
+                          const label = isSingle
+                            ? `${tier.minPersons} Person`
+                            : `${tier.minPersons}–${tier.maxPersons} Persons`;
 
-              <div className="bg-slate-50 p-4 rounded-xl text-xs text-slate-600 flex items-start gap-2.5">
-                <Info className="w-4 h-4 text-gold-600 flex-shrink-0 mt-0.5" />
-                <span>
-                  Group sizes outside the above tiers: We gladly accommodate private corporate delegations and large groups. Please select “Contact us for group pricing” or contact our concierge via WhatsApp.
-                </span>
-              </div>
+                          const isSelected = guestsCount >= tier.minPersons && guestsCount <= tier.maxPersons;
+
+                          return (
+                            <tr
+                              key={tier.id}
+                              className={`transition ${isSelected ? 'bg-gold-50/70 font-semibold text-slate-900' : 'text-slate-600 hover:bg-slate-50'}`}
+                            >
+                              <td className="py-3.5 px-4 flex items-center gap-2">
+                                {isSelected && <span className="w-2 h-2 rounded-full bg-gold-500" />}
+                                <span>{label}</span>
+                              </td>
+                              <td className="py-3.5 px-4 font-bold text-slate-900">
+                                {formatCurrency(tier.pricePerPerson)}
+                                {!tier.isTotal && ' / person'}
+                              </td>
+                              <td className="py-3.5 px-4">
+                                <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${tier.isTotal ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                                  {tier.isTotal ? 'Fixed Group Total' : 'Per Person'}
+                                </span>
+                              </td>
+                              <td className="py-3.5 px-4 text-right font-serif font-bold text-slate-900">
+                                {tier.isTotal
+                                  ? formatCurrency(tier.pricePerPerson)
+                                  : formatCurrency(tier.pricePerPerson * tier.minPersons)}
+                                {!isSingle && !tier.isTotal && ` to ${formatCurrency(tier.pricePerPerson * tier.maxPersons)}`}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="bg-slate-50 p-4 rounded-xl text-xs text-slate-600 flex items-start gap-2.5">
+                    <Info className="w-4 h-4 text-gold-600 flex-shrink-0 mt-0.5" />
+                    <span>
+                      Group sizes outside the above tiers: We gladly accommodate private corporate delegations and large groups. Please select “Contact us for group pricing” or contact our concierge via WhatsApp.
+                    </span>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Inclusions & Exclusions */}
@@ -467,10 +496,14 @@ export const TourDetailPage: React.FC = () => {
             <div className="sticky top-28 bg-white rounded-3xl border-2 border-gold-500/30 p-6 shadow-2xl space-y-6">
               <div className="border-b border-slate-100 pb-4">
                 <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400">
-                  {pricingResult.isFixedPrice ? 'Fixed Group Package' : 'Calculated Pricing'}
+                  {isCustomQuote ? 'Tailored Transfer / Rental Rate' : pricingResult.isFixedPrice ? 'Fixed Group Package' : 'Calculated Pricing'}
                 </span>
                 <div className="flex items-baseline gap-2 mt-1">
-                  {pricingResult.tierFound ? (
+                  {isCustomQuote ? (
+                    <span className="font-serif text-xl font-bold text-qatar-maroon">
+                      Contact Us for Custom Quote
+                    </span>
+                  ) : pricingResult.tierFound ? (
                     <>
                       <span className="font-serif text-3xl font-bold text-slate-900">
                         {formatCurrency(finalTotal)}
@@ -571,9 +604,9 @@ export const TourDetailPage: React.FC = () => {
               {/* Booking Summary Breakdown */}
               <div className="space-y-2 pt-2 border-t border-slate-100 text-xs">
                 <div className="flex justify-between text-slate-600">
-                  <span>Base Tour ({guestsCount} {guestsCount === 1 ? 'guest' : 'guests'}):</span>
+                  <span>{isCustomQuote ? 'Service' : 'Base Tour'} ({guestsCount} {guestsCount === 1 ? 'guest' : 'guests'}):</span>
                   <span className="font-semibold text-slate-900">
-                    {pricingResult.tierFound ? formatCurrency(pricingResult.totalBasePrice) : 'N/A'}
+                    {isCustomQuote ? 'Custom Quote' : pricingResult.tierFound ? formatCurrency(pricingResult.totalBasePrice) : 'N/A'}
                   </span>
                 </div>
                 {addonsTotal > 0 && (
@@ -584,15 +617,31 @@ export const TourDetailPage: React.FC = () => {
                 )}
                 <div className="flex justify-between font-bold text-sm text-slate-900 pt-2 border-t border-slate-100">
                   <span>Total Amount (QAR):</span>
-                  <span className="font-serif text-lg text-qatar-maroon">
-                    {pricingResult.tierFound ? formatCurrency(finalTotal) : 'Contact Us'}
+                  <span className="font-serif text-base text-qatar-maroon text-right">
+                    {isCustomQuote ? 'Contact Us for Custom Quote' : pricingResult.tierFound ? formatCurrency(finalTotal) : 'Contact Us'}
                   </span>
                 </div>
               </div>
 
               {/* Action Buttons */}
               <div className="space-y-3 pt-2">
-                {pricingResult.tierFound ? (
+                {isCustomQuote ? (
+                  <>
+                    <button
+                      onClick={handleProceedToBooking}
+                      className="w-full py-3.5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg hover:shadow-gold-glow flex items-center justify-center gap-2 transition transform active:scale-95"
+                    >
+                      <span>Request Custom Quote</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <Link
+                      to={`/contact?subject=${encodeURIComponent(`Custom Quote for ${tour.title}`)}&guests=${guestsCount}`}
+                      className="w-full py-3 bg-qatar-maroon hover:bg-qatar-maroon-dark text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow text-center block transition"
+                    >
+                      Contact Us Directly
+                    </Link>
+                  </>
+                ) : pricingResult.tierFound ? (
                   <button
                     onClick={handleProceedToBooking}
                     className="w-full py-3.5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg hover:shadow-gold-glow flex items-center justify-center gap-2 transition transform active:scale-95"

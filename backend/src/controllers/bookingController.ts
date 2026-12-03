@@ -27,7 +27,11 @@ export const createBooking = async (req: Request, res: Response): Promise<void> 
     }
 
     // Calculate pricing
-    const pricing = calculateTourPrice(tour.pricingTiers, numberOfGuests);
+    const isCustomQuote = tour.pricingType === 'custom_quote';
+    const pricing = isCustomQuote
+      ? { pricePerPerson: 0, totalPrice: 0, isFixedPrice: false }
+      : calculateTourPrice(tour.pricingTiers, numberOfGuests);
+
     if (!pricing) {
       res.status(400).json({
         error: 'No pricing available for this group size. Please contact us for group pricing.',

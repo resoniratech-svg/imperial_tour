@@ -11,6 +11,7 @@ interface TourCardProps {
 export const TourCard: React.FC<TourCardProps> = ({ tour }) => {
   const startingInfo = getStartingPrice(tour.pricingTiers);
   const startingPrice = startingInfo?.price;
+  const isCustomQuote = tour.pricingType === 'custom_quote';
   const isFixedGroup = tour.pricingType === 'fixed_group' || startingInfo?.isTotal;
 
   // Build the list of images for slideshow
@@ -189,10 +190,10 @@ export const TourCard: React.FC<TourCardProps> = ({ tour }) => {
         <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
           <div>
             <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block leading-none mb-1">
-              {isFixedGroup ? 'Total From' : 'From / Person'}
+              {isCustomQuote ? 'Pricing' : isFixedGroup ? 'Total From' : 'From / Person'}
             </span>
             <div className="text-lg font-bold font-serif text-slate-950 leading-tight">
-              {startingPrice ? formatCurrency(startingPrice) : 'Contact'}
+              {isCustomQuote ? 'Custom Quote' : startingPrice ? formatCurrency(startingPrice) : 'Contact Us'}
             </div>
           </div>
 

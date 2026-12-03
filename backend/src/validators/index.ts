@@ -15,7 +15,7 @@ export const createTourSchema = z.object({
   coverImage: z.string().optional(),
   isActive: z.boolean().optional(),
   isFeatured: z.boolean().optional(),
-  pricingType: z.enum(['per_person', 'fixed_group']).optional(),
+  pricingType: z.enum(['per_person', 'fixed_group', 'custom_quote']).optional(),
   minPersons: z.number().int().min(1).optional(),
   maxPersons: z.number().int().min(1).optional(),
   pricingTiers: z.array(z.object({

@@ -124,6 +124,7 @@ export const BookingCheckoutPage: React.FC = () => {
   }
 
   // Price calculation
+  const isCustomQuote = tour.pricingType === 'custom_quote';
   const pricingResult = calculateTourPrice(tour.pricingTiers, guestsCount);
 
   let addonsTotal = 0;
@@ -154,7 +155,7 @@ export const BookingCheckoutPage: React.FC = () => {
       return;
     }
 
-    if (!pricingResult.tierFound) {
+    if (!pricingResult.tierFound && !isCustomQuote) {
       setFormError('No pricing available for this guest count. Please contact our team for custom group rates.');
       return;
     }
@@ -474,13 +475,17 @@ export const BookingCheckoutPage: React.FC = () => {
                 <div className="flex justify-between">
                   <span className="text-slate-500">Pricing Basis:</span>
                   <span className="font-semibold text-slate-900">
-                    {pricingResult.isFixedPrice ? 'Fixed Group Rate' : `${formatCurrency(pricingResult.pricePerPerson)} / person`}
+                    {isCustomQuote
+                      ? 'Contact Us for Custom Quote'
+                      : pricingResult.isFixedPrice
+                        ? 'Fixed Group Rate'
+                        : `${formatCurrency(pricingResult.pricePerPerson)} / person`}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Base Subtotal:</span>
                   <span className="font-semibold text-slate-900">
-                    {pricingResult.tierFound ? formatCurrency(pricingResult.totalBasePrice) : 'Contact Us'}
+                    {isCustomQuote ? 'Custom Quote' : pricingResult.tierFound ? formatCurrency(pricingResult.totalBasePrice) : 'Contact Us'}
                   </span>
                 </div>
 
@@ -493,8 +498,8 @@ export const BookingCheckoutPage: React.FC = () => {
 
                 <div className="pt-3 border-t-2 border-slate-100 flex items-baseline justify-between text-slate-900">
                   <span className="text-sm font-bold">Total Amount:</span>
-                  <span className="font-serif text-2xl font-bold text-qatar-maroon">
-                    {pricingResult.tierFound ? formatCurrency(grandTotal) : 'Contact Us'}
+                  <span className="font-serif text-lg sm:text-xl font-bold text-qatar-maroon text-right">
+                    {isCustomQuote ? 'Contact Us for Custom Quote' : pricingResult.tierFound ? formatCurrency(grandTotal) : 'Contact Us'}
                   </span>
                 </div>
               </div>
@@ -513,14 +518,14 @@ export const BookingCheckoutPage: React.FC = () => {
               {/* Submit Button */}
               <button
                 type="submit"
-                disabled={submitting || !pricingResult.tierFound}
+                disabled={submitting || (!pricingResult.tierFound && !isCustomQuote)}
                 className="w-full py-4 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 disabled:opacity-50 text-slate-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow-lg hover:shadow-gold-glow flex items-center justify-center gap-2 transition"
               >
                 {submitting ? (
                   <span>Submitting Request...</span>
                 ) : (
                   <>
-                    <span>Submit Booking Request</span>
+                    <span>{isCustomQuote ? 'Request Custom Quote' : 'Submit Booking Request'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}

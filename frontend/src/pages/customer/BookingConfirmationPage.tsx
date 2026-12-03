@@ -193,7 +193,11 @@ export const BookingConfirmationPage: React.FC = () => {
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between text-slate-600">
                   <span>Tour Base ({booking.numberOfGuests} guests):</span>
-                  <span className="font-semibold text-slate-900">{formatCurrency(booking.subtotal)}</span>
+                  <span className="font-semibold text-slate-900">
+                    {booking.tour?.pricingType === 'custom_quote' && booking.subtotal === 0
+                      ? 'Custom Quote'
+                      : formatCurrency(booking.subtotal)}
+                  </span>
                 </div>
                 {booking.addonsTotal > 0 && (
                   <div className="flex justify-between text-slate-600">
@@ -204,7 +208,9 @@ export const BookingConfirmationPage: React.FC = () => {
                 <div className="flex justify-between font-bold text-sm text-slate-900 pt-2 border-t border-slate-100">
                   <span>Total Amount:</span>
                   <span className="font-serif text-xl text-qatar-maroon font-bold">
-                    {formatCurrency(booking.totalAmount)}
+                    {booking.tour?.pricingType === 'custom_quote' && booking.totalAmount === 0
+                      ? 'Contact Us for Custom Quote'
+                      : formatCurrency(booking.totalAmount)}
                   </span>
                 </div>
               </div>

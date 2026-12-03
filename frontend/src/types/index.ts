@@ -76,7 +76,7 @@ export interface Tour {
   isActive: boolean;
   isFeatured: boolean;
   sortOrder: number;
-  pricingType: 'per_person' | 'fixed_group';
+  pricingType: 'per_person' | 'fixed_group' | 'custom_quote';
   minPersons: number;
   maxPersons: number;
   pricingTiers: TourPricingTier[];

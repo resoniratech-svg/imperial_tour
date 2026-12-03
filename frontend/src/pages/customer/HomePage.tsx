@@ -15,7 +15,8 @@ import {
   DhowCruiseIcon,
   CulturalHeritageIcon,
   LuxuryPrivateIcon,
-  GroupToursIcon
+  GroupToursIcon,
+  CarTransfersIcon
 } from '../../components/common/CategoryIcons';
 
 interface ShowcaseVideoCardProps {
@@ -144,6 +145,10 @@ export const HomePage: React.FC = () => {
   const visibleTours = showAllTours
     ? (tours && tours.length > 0 ? tours : displayFeatured)
     : displayFeatured;
+
+  const transferServices = (tours || []).filter(
+    (t) => t.category?.slug === 'car-rentals-and-transfers'
+  );
 
   // Gallery items - Real authentic Imperial Tours Qatar photography
   const galleryItems = [
@@ -361,6 +366,16 @@ export const HomePage: React.FC = () => {
                   </motion.span>
                 </Link>
 
+                {/* Car Rent Button: Book Car Rent */}
+                <Link
+                  to="/tours/category/car-rentals-and-transfers"
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white/95 hover:bg-amber-50 text-slate-950 font-black text-xs sm:text-sm rounded-full border-2 border-[#F1A825] shadow-2xl hover:shadow-yellow-400/50 transition transform hover:-translate-y-1 hover:scale-105 active:scale-95 tracking-wide"
+                >
+                  <Car className="w-4 h-4 text-[#9A5B13] flex-shrink-0" />
+                  <span>Book Car Rent</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.8] text-slate-950" />
+                </Link>
+
                 {/* Secondary Button: PLAN YOUR TRIP with Play Icon & Uppercase Typography */}
                 <Link
                   to="/contact"
@@ -400,10 +415,10 @@ export const HomePage: React.FC = () => {
             </svg>
           </div>
 
-          {/* 5 Luxury Categories Horizontal Ribbon Bar */}
+          {/* 6 Luxury Categories Horizontal Ribbon Bar */}
           <div className="bg-[#FAF6EF] border-b border-[#E6D9C8] shadow-sm">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#E2D5C3]">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 lg:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2D5C3]">
                 {/* 1. Desert Safari Adventures */}
                 <Link
                   to="/tours/category/desert-safari"
@@ -483,6 +498,22 @@ export const HomePage: React.FC = () => {
                     </span>
                   </div>
                 </Link>
+
+                {/* 6. Car Rentals & Transfers */}
+                <Link
+                  to="/tours/category/car-rentals-and-transfers"
+                  className="flex items-center gap-3 py-2 px-3 hover:bg-[#F3EBE0]/70 rounded-xl transition group"
+                >
+                  <CarTransfersIcon className="w-8 h-8 sm:w-9 sm:h-9 flex-shrink-0 group-hover:scale-110 transition-transform" />
+                  <div className="leading-tight select-none">
+                    <span className="block text-xs sm:text-[13px] font-extrabold text-[#1E293B] group-hover:text-[#7A421D] transition-colors">
+                      Car Rentals &amp;
+                    </span>
+                    <span className="block text-xs sm:text-[13px] font-extrabold text-[#1E293B] group-hover:text-[#7A421D] transition-colors">
+                      Transfers
+                    </span>
+                  </div>
+                </Link>
               </div>
             </div>
           </div>
@@ -517,7 +548,7 @@ export const HomePage: React.FC = () => {
               to="/tours"
               className="mt-4 md:mt-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-yellow-400 hover:bg-yellow-300 text-slate-950 text-xs font-extrabold uppercase tracking-wider shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5"
             >
-              <span>View All 25 Packages</span>
+              <span>View All {tours?.length || 27} Packages</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </Link>
           </div>
@@ -627,6 +658,43 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* SECTION: CAR RENTALS AND TRANSFERS */}
+      {transferServices.length > 0 && (
+        <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] border-b border-amber-200/50">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-qatar-maroon/10 border border-qatar-maroon/20 text-qatar-maroon text-xs font-bold uppercase tracking-widest mb-3">
+                  <Car className="w-3.5 h-3.5" />
+                  <span>VIP Ground Transport</span>
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+                  Car Rentals &amp; Transfers
+                </h2>
+                <div className="w-20 h-1 bg-gold-500 mt-3 rounded-full" />
+                <p className="text-sm text-slate-600 mt-3 max-w-2xl">
+                  Seamless Hamad International Airport (DOH) pick up &amp; drop off services and private chauffeur-driven luxury SUVs tailored to your itinerary.
+                </p>
+              </div>
+
+              <Link
+                to="/tours/category/car-rentals-and-transfers"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-qatar-maroon hover:bg-qatar-maroon-dark text-white text-xs font-bold uppercase tracking-wider shadow-md transition self-start md:self-auto"
+              >
+                <span>Explore Transfers</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+              {transferServices.map((service) => (
+                <TourCard key={service.id} tour={service} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* SECTION: CINEMATIC VIDEO SHOWCASE - QATAR IN MOTION */}
       <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FAF9F6] via-[#F4ECE1] to-[#FAF9F6] border-y border-amber-200/60 overflow-hidden">

@@ -240,3 +240,56 @@ export const GroupToursIcon: React.FC<IconProps> = ({ className = 'w-9 h-9' }) =
     />
   </svg>
 );
+
+export const CarTransfersIcon: React.FC<IconProps> = ({ className = 'w-9 h-9' }) => (
+  <svg
+    viewBox="0 0 44 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    {/* Car Roof & Windshield */}
+    <path
+      d="M 11 18 L 14.5 9.5 C 15.2 8.2 16.5 7.5 18 7.5 L 26 7.5 C 27.5 7.5 28.8 8.2 29.5 9.5 L 33 18"
+      fill="#FDFBF7"
+      stroke="#7A421D"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* Side Mirrors */}
+    <path d="M 7.5 16.5 L 11 17.5 M 36.5 16.5 L 33 17.5" stroke="#7A421D" strokeWidth="1.8" strokeLinecap="round" />
+    {/* Car Main Body */}
+    <rect
+      x="6.5"
+      y="18"
+      width="31"
+      height="11.5"
+      rx="3"
+      fill="#FDFBF7"
+      stroke="#7A421D"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+    />
+    {/* Headlights */}
+    <circle cx="11.5" cy="23.5" r="2.1" stroke="#7A421D" strokeWidth="1.6" />
+    <circle cx="32.5" cy="23.5" r="2.1" stroke="#7A421D" strokeWidth="1.6" />
+    {/* Center Grille */}
+    <path d="M 18 22 L 26 22 M 18 25 L 26 25" stroke="#7A421D" strokeWidth="1.6" strokeLinecap="round" />
+    {/* Wheels */}
+    <path
+      d="M 9 29.5 L 9 34 C 9 34.8 9.7 35.5 10.5 35.5 L 13.5 35.5 C 14.3 35.5 15 34.8 15 34 L 15 29.5"
+      fill="#C58D4E"
+      stroke="#7A421D"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M 29 29.5 L 29 34 C 29 34.8 29.7 35.5 30.5 35.5 L 33.5 35.5 C 34.3 35.5 35 34.8 35 34 L 35 29.5"
+      fill="#C58D4E"
+      stroke="#7A421D"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
