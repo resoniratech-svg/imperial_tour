@@ -736,7 +736,7 @@ async function main() {
       shortDesc: 'Combine northern Qatar sightseeing with a mangrove kayaking adventure and lunch.',
       description: 'Experience the best of northern Qatar with this unique tour combining historical sightseeing and mangrove kayaking. Explore the northern region\'s heritage sites before paddling through serene mangrove forests in a guided kayaking session. An English-speaking guide accompanies you throughout, and a delicious lunch is included.',
       categoryId: categoryMap['cultural-historical-tours'],
-      coverImage: '/tours/kayaking-tour.jpg',
+      coverImage: '/tours/north-of-qatar-with-kayak-tour.jpg',
       sortOrder: 24,
       pricingType: 'per_person',
       minPersons: 1,

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://imperialtours.qa/sitemap.xml
+Sitemap: https://imperialhospitality.com.qa/sitemap.xml

@@ -132,15 +132,6 @@ export const TourCard: React.FC<TourCardProps> = ({ tour }) => {
           </div>
         )}
 
-        {/* Category Pill */}
-        {tour.category && (
-          <div className="absolute top-3 left-3 z-10 pointer-events-none">
-            <span className="px-3 py-1 rounded-full text-[10.5px] font-bold tracking-wider uppercase bg-slate-950/85 text-yellow-400 backdrop-blur-md border border-yellow-400/30 shadow-md">
-              {tour.category.name}
-            </span>
-          </div>
-        )}
-
         {/* Duration / Tag Pill */}
         {tour.duration && (
           <div className="absolute top-3 right-3 z-10 pointer-events-none">

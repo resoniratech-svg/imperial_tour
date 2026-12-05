@@ -2485,6 +2485,46 @@ export const FALLBACK_TOURS: Tour[] = ([
         "alt": "Aerial view of West Bay skyline with Burj Doha and Tornado Tower",
         "sortOrder": 2,
         "createdAt": "2026-11-25T10:00:00.000Z"
+      },
+      {
+        "id": "doha-city-img-4",
+        "tourId": "dc841b0b-b77f-4650-8028-c3b6b2dc6e6a",
+        "url": "/tours/doha-city-tour-4.jpg",
+        "alt": "Doha West Bay skyline illuminated at sunset over Doha Bay",
+        "sortOrder": 3,
+        "createdAt": "2026-12-05T09:35:00.000Z"
+      },
+      {
+        "id": "doha-city-img-5",
+        "tourId": "dc841b0b-b77f-4650-8028-c3b6b2dc6e6a",
+        "url": "/tours/doha-city-tour-5.jpg",
+        "alt": "Traditional indoor bazaar alley in Souq Waqif Doha",
+        "sortOrder": 4,
+        "createdAt": "2026-12-05T09:35:00.000Z"
+      },
+      {
+        "id": "doha-city-img-6",
+        "tourId": "dc841b0b-b77f-4650-8028-c3b6b2dc6e6a",
+        "url": "/tours/doha-city-tour-6.jpg",
+        "alt": "Doha Corniche waterfront promenade with wooden dhow and skyline",
+        "sortOrder": 5,
+        "createdAt": "2026-12-05T09:35:00.000Z"
+      },
+      {
+        "id": "doha-city-img-7",
+        "tourId": "dc841b0b-b77f-4650-8028-c3b6b2dc6e6a",
+        "url": "/tours/doha-city-tour-7.jpg",
+        "alt": "Illuminated Doha West Bay skyscrapers reflected on water at twilight",
+        "sortOrder": 6,
+        "createdAt": "2026-12-05T09:35:00.000Z"
+      },
+      {
+        "id": "doha-city-img-8",
+        "tourId": "dc841b0b-b77f-4650-8028-c3b6b2dc6e6a",
+        "url": "/tours/doha-city-tour-8.jpg",
+        "alt": "Souq Waqif traditional architecture and vibrant street life in Doha",
+        "sortOrder": 7,
+        "createdAt": "2026-12-05T09:35:00.000Z"
       }
     ]
   },
@@ -3462,9 +3502,41 @@ export const FALLBACK_TOURS: Tour[] = ([
         "id": "west-coast-img-2",
         "tourId": "453e5048-5fd7-4601-aaaf-deb1c4566659",
         "url": "/tours/west-coast-tour-2.jpg",
-        "alt": "Historic coastal fort and cannons along Qatar scenic western coastline",
+        "alt": "East-West West-East steel monoliths by Richard Serra in Zekreet desert at sunset",
         "sortOrder": 1,
-        "createdAt": "2026-11-25T10:00:00.000Z"
+        "createdAt": "2026-12-05T05:32:00.000Z"
+      },
+      {
+        "id": "west-coast-img-3",
+        "tourId": "453e5048-5fd7-4601-aaaf-deb1c4566659",
+        "url": "/tours/west-coast-tour-3.jpg",
+        "alt": "Close-up silhouette of East-West West-East sculpture against golden Qatar sun",
+        "sortOrder": 2,
+        "createdAt": "2026-12-05T05:32:00.000Z"
+      },
+      {
+        "id": "west-coast-img-4",
+        "tourId": "453e5048-5fd7-4601-aaaf-deb1c4566659",
+        "url": "/tours/west-coast-tour-4.jpg",
+        "alt": "Natural limestone mushroom rock formation in Zekreet desert",
+        "sortOrder": 3,
+        "createdAt": "2026-12-05T05:32:00.000Z"
+      },
+      {
+        "id": "west-coast-img-5",
+        "tourId": "453e5048-5fd7-4601-aaaf-deb1c4566659",
+        "url": "/tours/west-coast-tour-5.jpg",
+        "alt": "Natural desert cave arch framing sunset in Ras Abrouq West Coast Qatar",
+        "sortOrder": 4,
+        "createdAt": "2026-12-05T05:32:00.000Z"
+      },
+      {
+        "id": "west-coast-img-6",
+        "tourId": "453e5048-5fd7-4601-aaaf-deb1c4566659",
+        "url": "/tours/west-coast-tour-6.jpg",
+        "alt": "Zekreet desert plateau and East-West monolith at twilight",
+        "sortOrder": 5,
+        "createdAt": "2026-12-05T05:32:00.000Z"
       }
     ]
   },
@@ -3477,7 +3549,7 @@ export const FALLBACK_TOURS: Tour[] = ([
     "duration": null,
     "availability": null,
     "categoryId": "0e89c38e-5f0b-43a3-95e4-bc84868c43db",
-    "coverImage": "/tours/kayaking-tour.jpg",
+    "coverImage": "/tours/north-of-qatar-with-kayak-tour.jpg",
     "isActive": true,
     "isFeatured": false,
     "sortOrder": 24,
@@ -3588,42 +3660,42 @@ export const FALLBACK_TOURS: Tour[] = ([
       {
         "id": "north-kayak-img-1",
         "tourId": "36a6138f-8c5b-42cd-8d5d-63bcb794fd35",
-        "url": "/tours/kayaking-tour.jpg",
-        "alt": "Family paddling tandem blue kayak on calm coastal waters in Qatar",
+        "url": "/tours/north-of-qatar-with-kayak-tour.jpg",
+        "alt": "Historic northern Qatar mosque ruins with traditional cylindrical minaret",
         "sortOrder": 0,
-        "createdAt": "2026-12-03T04:51:00.000Z"
+        "createdAt": "2026-12-05T05:20:50.759Z"
       },
       {
         "id": "north-kayak-img-2",
         "tourId": "36a6138f-8c5b-42cd-8d5d-63bcb794fd35",
-        "url": "/tours/kayaking-tour-2.jpg",
-        "alt": "Guided family kayaking past lush green mangroves in Qatar",
+        "url": "/tours/north-of-qatar-with-kayak-tour-2.jpg",
+        "alt": "Al Jumail heritage coastal village ruins in northern Qatar",
         "sortOrder": 1,
-        "createdAt": "2026-12-03T04:51:00.000Z"
+        "createdAt": "2026-12-05T05:20:50.759Z"
       },
       {
         "id": "north-kayak-img-3",
         "tourId": "36a6138f-8c5b-42cd-8d5d-63bcb794fd35",
-        "url": "/tours/kayaking-tour-3.jpg",
-        "alt": "Group kayaking warm-up session with paddles raised on the beach",
+        "url": "/tours/north-of-qatar-with-kayak-tour-3.jpg",
+        "alt": "Al Thakira Mangrove wooden boardwalk and kayak steps over clear turquoise water",
         "sortOrder": 2,
-        "createdAt": "2026-12-03T04:51:00.000Z"
+        "createdAt": "2026-12-05T05:20:50.759Z"
       },
       {
         "id": "north-kayak-img-4",
         "tourId": "36a6138f-8c5b-42cd-8d5d-63bcb794fd35",
-        "url": "/tours/kayaking-tour-4.jpg",
-        "alt": "Kayakers in safety vests preparing kayaks on the Qatar shoreline",
+        "url": "/tours/north-of-qatar-with-kayak-tour-4.jpg",
+        "alt": "Traditional wooden dhows and fishing boats anchored at Al Khor harbour",
         "sortOrder": 3,
-        "createdAt": "2026-12-03T04:51:00.000Z"
+        "createdAt": "2026-12-05T05:20:50.759Z"
       },
       {
         "id": "north-kayak-img-5",
         "tourId": "36a6138f-8c5b-42cd-8d5d-63bcb794fd35",
-        "url": "/tours/kayaking-tour-5.jpg",
-        "alt": "Launching colorful kayaks into calm turquoise waters at sunset",
+        "url": "/tours/north-of-qatar-with-kayak-tour-5.jpg",
+        "alt": "Al Zubarah Fort UNESCO World Heritage Site with Qatari flag and cannon",
         "sortOrder": 4,
-        "createdAt": "2026-12-03T04:51:00.000Z"
+        "createdAt": "2026-12-05T05:20:50.759Z"
       }
     ]
   },
