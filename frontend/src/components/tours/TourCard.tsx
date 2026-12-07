@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Users, ArrowRight, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Clock, ArrowRight, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Tour } from '../../types';
 import { getStartingPrice, formatCurrency } from '../../utils/pricing';
 
@@ -146,13 +146,6 @@ export const TourCard: React.FC<TourCardProps> = ({ tour }) => {
       {/* Content Section */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between gap-2 mb-1.5">
-            <span className="text-[11px] font-medium text-slate-500 flex items-center gap-1">
-              <Users className="w-3.5 h-3.5 text-amber-600" />
-              <span>{tour.minPersons}–{tour.maxPersons} Guests</span>
-            </span>
-          </div>
-
           <h3 className="font-serif text-lg font-bold text-slate-900 group-hover:text-qatar-maroon transition line-clamp-1 mb-2">
             {tour.title}
           </h3>

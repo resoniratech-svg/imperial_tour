@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  Menu, X, Globe, ChevronDown, Compass, ShieldCheck,
+  Menu, X, ChevronDown, Compass, ShieldCheck,
   Calendar, Phone, MessageSquare, Gem, User
 } from 'lucide-react';
 import { Logo } from '../common/Logo';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { RootState } from '../../store';
-import { setLanguage } from '../../store/slices/settingsSlice';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,9 +15,7 @@ export const Navbar: React.FC = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const location = useLocation();
-  const dispatch = useDispatch();
   const { categories } = useSelector((state: RootState) => state.tours);
-  const { language } = useSelector((state: RootState) => state.settings);
 
   const isHome = location.pathname === '/';
 
@@ -73,14 +70,6 @@ export const Navbar: React.FC = () => {
                 Currency: QAR (Qatari Riyal)
                 <ChevronDown className="w-3 h-3 text-white/60" />
               </span>
-              <span className="text-white/20">|</span>
-              <button
-                onClick={() => dispatch(setLanguage(language === 'en' ? 'ar' : 'en'))}
-                className="flex items-center gap-1 text-white/90 hover:text-amber-300 font-bold transition"
-              >
-                <Globe className="w-3.5 h-3.5 text-[#F1A825]" />
-                <span>{language === 'en' ? 'العربية' : 'English'}</span>
-              </button>
               <span className="text-white/20">|</span>
               <Link to="/admin" className="flex items-center gap-1.5 text-white/90 hover:text-amber-300 font-bold transition">
                 <User className="w-3.5 h-3.5 text-white/70" />

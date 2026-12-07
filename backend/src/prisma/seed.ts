@@ -342,7 +342,7 @@ async function main() {
       shortDesc: 'Paddle through Qatar\'s beautiful mangroves with an English-speaking guide.',
       description: 'Explore Qatar\'s stunning mangrove forests by kayak on this guided tour. Paddle through serene waterways surrounded by lush mangroves, a unique ecosystem that thrives in Qatar\'s coastal areas. An English-speaking guide leads you through the most beautiful routes, sharing insights about the local environment. The tour includes a visit to a traditional seating area with a changing room.',
       categoryId: categoryMap['water-sports-adventure'],
-      coverImage: '/tours/kayaking-tour.jpg',
+      coverImage: '/tours/kayaking-tour-2.jpg',
       sortOrder: 11,
       pricingType: 'per_person',
       minPersons: 1,

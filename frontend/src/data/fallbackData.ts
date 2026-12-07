@@ -1533,7 +1533,7 @@ export const FALLBACK_TOURS: Tour[] = ([
     "duration": null,
     "availability": null,
     "categoryId": "7c12a074-66b6-44c1-a3b3-691d17ca4449",
-    "coverImage": "/tours/kayaking-tour.jpg",
+    "coverImage": "/tours/kayaking-tour-2.jpg",
     "isActive": true,
     "isFeatured": false,
     "sortOrder": 11,
@@ -1656,19 +1656,11 @@ export const FALLBACK_TOURS: Tour[] = ([
     "itineraryItems": [],
     "images": [
       {
-        "id": "kayak-img-1",
-        "tourId": "65872515-c99d-484a-9361-b08ed257e339",
-        "url": "/tours/kayaking-tour.jpg",
-        "alt": "Family paddling tandem blue kayak on calm coastal waters in Qatar",
-        "sortOrder": 0,
-        "createdAt": "2026-12-03T04:51:00.000Z"
-      },
-      {
         "id": "kayak-img-2",
         "tourId": "65872515-c99d-484a-9361-b08ed257e339",
         "url": "/tours/kayaking-tour-2.jpg",
         "alt": "Guided family kayaking past lush green mangroves in Qatar",
-        "sortOrder": 1,
+        "sortOrder": 0,
         "createdAt": "2026-12-03T04:51:00.000Z"
       },
       {
@@ -1676,7 +1668,7 @@ export const FALLBACK_TOURS: Tour[] = ([
         "tourId": "65872515-c99d-484a-9361-b08ed257e339",
         "url": "/tours/kayaking-tour-3.jpg",
         "alt": "Group kayaking warm-up session with paddles raised on the beach",
-        "sortOrder": 2,
+        "sortOrder": 1,
         "createdAt": "2026-12-03T04:51:00.000Z"
       },
       {
@@ -1684,7 +1676,7 @@ export const FALLBACK_TOURS: Tour[] = ([
         "tourId": "65872515-c99d-484a-9361-b08ed257e339",
         "url": "/tours/kayaking-tour-4.jpg",
         "alt": "Kayakers in safety vests preparing kayaks on the Qatar shoreline",
-        "sortOrder": 3,
+        "sortOrder": 2,
         "createdAt": "2026-12-03T04:51:00.000Z"
       },
       {
@@ -1692,7 +1684,7 @@ export const FALLBACK_TOURS: Tour[] = ([
         "tourId": "65872515-c99d-484a-9361-b08ed257e339",
         "url": "/tours/kayaking-tour-5.jpg",
         "alt": "Launching colorful kayaks into calm turquoise waters at sunset",
-        "sortOrder": 4,
+        "sortOrder": 3,
         "createdAt": "2026-12-03T04:51:00.000Z"
       }
     ]

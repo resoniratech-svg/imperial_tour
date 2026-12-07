@@ -175,7 +175,7 @@ export const HomePage: React.FC = () => {
     {
       title: 'Al Thakira Mangroves',
       subtitle: 'Eco-Kayaking Waterways',
-      image: '/tours/kayaking-tour.jpg',
+      image: '/tours/kayaking-tour-2.jpg',
     },
     {
       title: 'Arabian Gulf Watersports',
@@ -184,78 +184,48 @@ export const HomePage: React.FC = () => {
     },
   ];
 
-  // Why choose ITQ with upgraded vibrant emoji designs & themed badges
+  // Why choose ITQ pillars styled with refined Qatari luxury hospitality icons
   const whyChooseUs = [
     {
-      emoji: '🧭',
+      num: '01',
+      icon: Compass,
       title: 'Experienced Tour Guides',
       desc: 'Licensed multilingual cultural guides passionate about sharing Qatar’s authentic history and modern wonders.',
-      bgGradient: 'from-amber-400/25 via-orange-400/20 to-yellow-300/25',
-      borderColor: 'border-amber-300/60',
-      shadowColor: 'shadow-amber-500/15',
-      badgeBg: 'bg-amber-500/10',
-      badgeText: 'text-amber-800',
-      badgeBorder: 'border-amber-300/50',
       tag: 'Licensed Guides',
     },
     {
-      emoji: '🚙',
+      num: '02',
+      icon: Award,
       title: 'Professional Drivers',
       desc: 'Expert desert marshals certified in extreme dune navigation and defensive VIP road transport.',
-      bgGradient: 'from-sky-400/25 via-blue-400/20 to-indigo-300/25',
-      borderColor: 'border-sky-300/60',
-      shadowColor: 'shadow-sky-500/15',
-      badgeBg: 'bg-sky-500/10',
-      badgeText: 'text-sky-800',
-      badgeBorder: 'border-sky-300/50',
       tag: 'Desert Marshals',
     },
     {
-      emoji: '🚐',
+      num: '03',
+      icon: Car,
       title: 'Comfortable Transportation',
       desc: 'Pristine fleet of modern air-conditioned 4x4 SUVs and luxury executive touring coaches.',
-      bgGradient: 'from-emerald-400/25 via-teal-400/20 to-emerald-300/25',
-      borderColor: 'border-emerald-300/60',
-      shadowColor: 'shadow-emerald-500/15',
-      badgeBg: 'bg-emerald-500/10',
-      badgeText: 'text-emerald-800',
-      badgeBorder: 'border-emerald-300/50',
       tag: 'Pristine 4x4 Fleet',
     },
     {
-      emoji: '🛡️',
+      num: '04',
+      icon: ShieldCheck,
       title: 'Safety First',
       desc: 'Comprehensive off-road insurance, top-tier safety gear, roll cages, satellite GPS, and first-aid kits on every tour.',
-      bgGradient: 'from-rose-400/25 via-qatar-maroon/20 to-rose-300/25',
-      borderColor: 'border-rose-300/60',
-      shadowColor: 'shadow-rose-500/15',
-      badgeBg: 'bg-rose-500/10',
-      badgeText: 'text-rose-900',
-      badgeBorder: 'border-rose-300/50',
       tag: '100% Insured Fleet',
     },
     {
-      emoji: '✨',
+      num: '05',
+      icon: Sparkles,
       title: 'Personalized Experiences',
       desc: 'Tailored itineraries for couples, families, VIP delegations, and corporate gatherings.',
-      bgGradient: 'from-purple-400/25 via-fuchsia-400/20 to-pink-300/25',
-      borderColor: 'border-purple-300/60',
-      shadowColor: 'shadow-purple-500/15',
-      badgeBg: 'bg-purple-500/10',
-      badgeText: 'text-purple-900',
-      badgeBorder: 'border-purple-300/50',
       tag: 'Tailor-Made VIP',
     },
     {
-      emoji: '🎧',
+      num: '06',
+      icon: Headphones,
       title: 'Excellent Customer Support',
       desc: 'Dedicated concierge team available 7 days a week with rapid response via WhatsApp and phone.',
-      bgGradient: 'from-yellow-400/30 via-amber-400/25 to-yellow-300/30',
-      borderColor: 'border-yellow-400/60',
-      shadowColor: 'shadow-yellow-500/20',
-      badgeBg: 'bg-yellow-500/15',
-      badgeText: 'text-amber-900',
-      badgeBorder: 'border-yellow-400/50',
       tag: '7 Days a Week',
     },
   ];
@@ -763,65 +733,87 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION 4: WHY CHOOSE IMPERIAL TOURS QATAR? */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-amber-200/50">
-        {/* Full-width Golden Dunes Sunset Background */}
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-y border-amber-500/25 bg-[#120A10]">
+        {/* Full-width Golden Dunes Sunset Background with rich Arabian twilight veil */}
         <div className="absolute inset-0 z-0">
           <img
             src="/why-choose-bg.jpg"
             alt="Qatar Golden Desert Dunes Sunset"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-center opacity-45 scale-105"
           />
-          {/* Subtle warm desert overlay for seamless contrast while preserving the vibrant dunes */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/60 via-transparent to-[#FFFDF9]/60 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0E070D]/85 via-[#1B0D16]/65 to-[#0E070D]/90 pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[420px] bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-16 bg-white/85 backdrop-blur-md px-8 py-6 rounded-3xl border border-white/90 shadow-xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-qatar-maroon bg-white/95 px-3.5 py-1 rounded-full border border-qatar-maroon/20 shadow-sm inline-block">
-              The ITQ Distinction
+          {/* Editorial Section Header */}
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-amber-300 bg-amber-400/10 px-4 py-1.5 rounded-full border border-amber-400/30 backdrop-blur-md shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span>The ITQ Distinction</span>
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-3 drop-shadow-sm">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-4 tracking-tight drop-shadow-md">
               Why Choose Imperial Tours Qatar?
             </h2>
-            <div className="w-20 h-1 bg-gold-500 mx-auto mt-4 rounded-full" />
-            <p className="text-sm text-slate-800 font-medium mt-4 leading-relaxed">
+            <div className="flex items-center justify-center gap-3 mt-4">
+              <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-amber-400/80" />
+              <span className="w-2 h-2 rotate-45 bg-[#F1A825] shadow-[0_0_10px_rgba(241,168,37,0.8)]" />
+              <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-amber-400/80" />
+            </div>
+            <p className="text-sm sm:text-base text-slate-200/90 font-normal mt-4 leading-relaxed">
               We hold ourselves to the highest standards of luxury hospitality, vehicle safety, and local cultural authenticity.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {whyChooseUs.map((feature, idx) => (
-              <div
-                key={idx}
-                className="p-8 rounded-3xl bg-white/95 backdrop-blur-md border-2 border-white/90 hover:border-yellow-400 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 group relative overflow-hidden flex flex-col justify-between"
-              >
-                {/* Subtle top accent highlight */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-yellow-400/40 to-transparent group-hover:via-yellow-400 transition-all duration-300" />
+          {/* Luxury Obsidian & Gold Pillar Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {whyChooseUs.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <div
+                  key={feature.num}
+                  className="group relative p-7 sm:p-8 rounded-2xl bg-[#160D14]/75 hover:bg-[#1E1019]/90 backdrop-blur-xl border border-white/15 hover:border-amber-400/60 shadow-[0_18px_45px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_55px_rgba(241,168,37,0.16)] transition-all duration-300 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between"
+                >
+                  {/* Top gold hairline shimmer */}
+                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/40 to-transparent group-hover:via-[#F1A825] transition-all duration-500" />
+                  {/* Subtle ambient corner glow on hover */}
+                  <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-amber-400/0 group-hover:bg-amber-400/10 blur-2xl transition-all duration-500 pointer-events-none" />
 
-                <div>
-                  {/* Header row with themed emoji design and pill badge */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div
-                      className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.bgGradient} border ${feature.borderColor} flex items-center justify-center shadow-md ${feature.shadowColor} group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}
-                    >
-                      <span className="text-3xl select-none filter drop-shadow-sm">{feature.emoji}</span>
+                  <div>
+                    {/* Header row: Architectural Gold Medallion Icon + Editorial Number & Tag */}
+                    <div className="flex items-start justify-between gap-4 mb-6">
+                      <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F1A825]/20 via-amber-500/10 to-[#601934]/40 border border-amber-400/40 group-hover:border-amber-300 flex items-center justify-center shadow-inner transition-all duration-300 group-hover:scale-105">
+                        <Icon className="w-6 h-6 text-amber-300 group-hover:text-amber-200 transition-colors" />
+                      </div>
+
+                      <div className="text-right">
+                        <span className="block font-serif text-lg font-bold text-amber-400/45 group-hover:text-amber-400/90 leading-none transition-colors">
+                          {feature.num}
+                        </span>
+                        <span className="inline-block mt-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-200/90 bg-white/5 border border-amber-400/25 px-2.5 py-0.5 rounded-full">
+                          {feature.tag}
+                        </span>
+                      </div>
                     </div>
-                    <span
-                      className={`text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${feature.badgeBg} ${feature.badgeText} border ${feature.badgeBorder}`}
-                    >
-                      {feature.tag}
-                    </span>
+
+                    <h3 className="font-serif text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">
+                      {feature.title}
+                    </h3>
+                    <p className="text-[13px] text-slate-300/95 leading-relaxed">
+                      {feature.desc}
+                    </p>
                   </div>
 
-                  <h3 className="font-serif text-lg font-bold text-slate-900 mb-3 group-hover:text-qatar-maroon transition">
-                    {feature.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {feature.desc}
-                  </p>
+                  {/* Bottom expandable gold accent line */}
+                  <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <span className="h-[2px] w-10 group-hover:w-24 bg-gradient-to-r from-[#F1A825] to-amber-200 rounded-full transition-all duration-500" />
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-300/70 group-hover:text-amber-300 font-semibold transition-colors">
+                      Imperial Standard
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
