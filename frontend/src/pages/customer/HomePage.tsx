@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Compass, ArrowRight, ShieldCheck, Award, HeartHandshake,
   Car, Users, Headphones, Star, CheckCircle2, Sparkles, MapPin,
-  ChevronDown, ChevronUp, Video, Anchor, Plane, Play
+  ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Video, Anchor, Plane, Play, Pause
 } from 'lucide-react';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../../store';
@@ -19,53 +19,290 @@ import {
   CarTransfersIcon
 } from '../../components/common/CategoryIcons';
 
-interface ShowcaseVideoCardProps {
+interface ReelClip {
   src: string;
+  title: string;
+  location: string;
+  badge: string;
 }
 
-const ShowcaseVideoCard: React.FC<ShowcaseVideoCardProps> = ({
-  src,
-}) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
+const QATAR_REEL_CLIPS: ReelClip[] = [
+  {
+    src: '/qatar-experience-5.mp4',
+    title: '4×4 Desert Safari & Dune Bashing',
+    location: 'Sealine & Inland Sea',
+    badge: 'Desert Adventure',
+  },
+  {
+    src: '/14326077_3840_2160_30fps.mp4',
+    title: 'Traditional Wooden Dhow Cruise',
+    location: 'Doha Corniche & Bay',
+    badge: 'Maritime Heritage',
+  },
+  {
+    src: '/qatar-experience-2.mp4',
+    title: 'Doha Night Skyline & City Drive',
+    location: 'West Bay & Lusail',
+    badge: 'City & Nightlife',
+  },
+  {
+    src: '/qatar-experience-4.mp4',
+    title: 'Museum of Islamic Art',
+    location: 'Doha Waterfront',
+    badge: 'Art & Culture',
+  },
+  {
+    src: '/qatar-experience-3.mp4',
+    title: 'National Museum of Qatar',
+    location: 'Doha Heritage District',
+    badge: 'Iconic Landmarks',
+  },
+  {
+    src: '/qatar-experience-6.mp4',
+    title: 'Jet Ski & Coastal Water Sports',
+    location: 'Arabian Gulf Coastline',
+    badge: 'Sea Activities',
+  },
+];
+
+const CLIP_DURATION_MS = 6000;
+
+/**
+ * Single-frame cinematic showcase player that smoothly cross-fades across all Qatar activities.
+ */
+const CinematicReelPlayer: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+
+  const activeClip = QATAR_REEL_CLIPS[activeIndex];
+  const nextIndex = (activeIndex + 1) % QATAR_REEL_CLIPS.length;
+
+  const goToClip = (index: number) => {
+    setActiveIndex((index + QATAR_REEL_CLIPS.length) % QATAR_REEL_CLIPS.length);
+    setProgress(0);
+  };
+
+  // Sync video playback with active clip and pause state
+  useEffect(() => {
+    videoRefs.current.forEach((video, idx) => {
+      if (!video) return;
+      if (idx === activeIndex) {
+        video.currentTime = 0;
+        if (!isPaused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      } else {
+        video.pause();
+      }
+    });
+  }, [activeIndex]);
+
+  useEffect(() => {
+    const activeVideo = videoRefs.current[activeIndex];
+    if (!activeVideo) return;
+    if (isPaused) {
+      activeVideo.pause();
+    } else {
+      activeVideo.play().catch(() => {});
+    }
+  }, [isPaused, activeIndex]);
+
+  // Smooth auto-advance timer across all activity chapters
+  useEffect(() => {
+    if (isPaused) return;
+    const stepMs = 50;
+    const increment = (stepMs / CLIP_DURATION_MS) * 100;
+    const timer = setInterval(() => {
+      setProgress((prev) => {
+        if (prev + increment >= 100) {
+          setActiveIndex((current) => (current + 1) % QATAR_REEL_CLIPS.length);
+          return 0;
+        }
+        return prev + increment;
+      });
+    }, stepMs);
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
   const togglePlay = () => {
-    if (!videoRef.current) return;
-    if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsPaused(false);
-    } else {
-      videoRef.current.pause();
-      setIsPaused(true);
-    }
+    setIsPaused((prev) => !prev);
   };
 
   return (
-    <div className="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_-15px_rgba(59,8,20,0.3)] border-2 border-amber-400/40 bg-slate-950 group">
-      <div
-        onClick={togglePlay}
-        className="relative w-full aspect-video bg-black overflow-hidden flex items-center justify-center cursor-pointer select-none"
-        title="Click to play or pause"
-      >
-        {/* Video Element without native controls */}
-        <video
-          ref={videoRef}
-          src={src}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover pointer-events-none"
-        />
+    <div className="max-w-5xl mx-auto">
+      {/* Main Single Wide Cinema Frame */}
+      <div className="relative rounded-3xl overflow-hidden shadow-[0_28px_70px_-15px_rgba(30,10,18,0.45)] border-2 border-amber-400/50 bg-slate-950 group">
+        <div
+          onClick={togglePlay}
+          className="relative w-full aspect-video bg-slate-950 overflow-hidden cursor-pointer select-none"
+          title={isPaused ? 'Click to resume reel' : 'Click to pause reel'}
+        >
+          {/* Cross-fading stacked video layers */}
+          {QATAR_REEL_CLIPS.map((clip, idx) => {
+            const isActive = idx === activeIndex;
+            const shouldPreload = isActive || idx === nextIndex;
+            return (
+              <video
+                key={clip.src}
+                ref={(el) => {
+                  videoRefs.current[idx] = el;
+                }}
+                src={clip.src}
+                preload={shouldPreload ? 'auto' : 'metadata'}
+                autoPlay={isActive}
+                loop
+                muted
+                playsInline
+                className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-700 ease-in-out ${
+                  isActive ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                }`}
+              />
+            );
+          })}
 
-        {/* Floating Play Indicator when paused */}
-        {isPaused && (
-          <div className="absolute inset-0 bg-black/45 flex items-center justify-center z-10 transition-all">
-            <div className="w-14 h-14 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-2xl transform scale-110">
-              <Play className="w-6 h-6 ml-0.5 fill-current" />
+          {/* Subtle top & bottom cinema vignettes for crisp contrast */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/30 z-20 pointer-events-none" />
+
+          {/* Top-left subtle reel label */}
+          <div className="absolute top-4 left-4 sm:top-5 sm:left-6 z-30 flex items-center gap-2 pointer-events-none">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-amber-400/40 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300">
+              <span className={`w-1.5 h-1.5 rounded-full ${isPaused ? 'bg-amber-400/60' : 'bg-amber-400 animate-pulse'}`} />
+              Imperial Qatar Showreel
+            </span>
+          </div>
+
+          {/* Left / Right Navigation Arrows */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              goToClip(activeIndex - 1);
+            }}
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 rounded-full bg-black/55 hover:bg-black/80 text-white hover:text-amber-300 border border-white/25 backdrop-blur-md shadow-xl transition-all opacity-80 group-hover:opacity-100 hover:scale-110 active:scale-95"
+            aria-label="Previous activity clip"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              goToClip(activeIndex + 1);
+            }}
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 rounded-full bg-black/55 hover:bg-black/80 text-white hover:text-amber-300 border border-white/25 backdrop-blur-md shadow-xl transition-all opacity-80 group-hover:opacity-100 hover:scale-110 active:scale-95"
+            aria-label="Next activity clip"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          {/* Center Pause Overlay when paused */}
+          {isPaused && (
+            <div className="absolute inset-0 bg-black/35 flex items-center justify-center z-[25] pointer-events-none transition-all">
+              <div className="w-16 h-16 rounded-full bg-[#F1A825] text-slate-950 flex items-center justify-center shadow-2xl">
+                <Play className="w-7 h-7 ml-0.5 fill-current" />
+              </div>
+            </div>
+          )}
+
+          {/* Bottom Activity Caption & Segmented Reel Progress HUD */}
+          <div className="absolute bottom-0 inset-x-0 z-30 p-4 sm:p-6 space-y-3">
+            <div className="flex items-end justify-between gap-4">
+              <div className="text-left">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#F1A825] text-slate-950 shadow-sm">
+                    {activeClip.badge}
+                  </span>
+                  <span className="text-[11px] font-medium text-amber-200/95 flex items-center gap-1">
+                    <MapPin className="w-3 h-3 text-amber-400" />
+                    {activeClip.location}
+                  </span>
+                </div>
+                <h3 className="font-serif text-lg sm:text-2xl font-bold text-white drop-shadow-md">
+                  {activeClip.title}
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-2.5 flex-shrink-0">
+                <span className="hidden sm:inline text-xs font-bold tracking-wider text-white/80">
+                  0{activeIndex + 1} / 0{QATAR_REEL_CLIPS.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    togglePlay();
+                  }}
+                  className="p-2.5 rounded-full bg-white/15 hover:bg-[#F1A825] text-white hover:text-slate-950 border border-white/25 backdrop-blur-md transition-all shadow-lg"
+                  aria-label={isPaused ? 'Play showcase reel' : 'Pause showcase reel'}
+                >
+                  {isPaused ? <Play className="w-4 h-4 fill-current" /> : <Pause className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            {/* 6 Segmented Reel Progress Bars */}
+            <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
+              {QATAR_REEL_CLIPS.map((clip, idx) => {
+                const barWidth =
+                  idx < activeIndex ? 100 : idx === activeIndex ? progress : 0;
+                return (
+                  <button
+                    key={clip.src}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goToClip(idx);
+                    }}
+                    className="group/bar py-1 text-left cursor-pointer"
+                    aria-label={`Play ${clip.title}`}
+                  >
+                    <div className="h-1 w-full rounded-full bg-white/25 overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-[#F1A825] to-amber-300 rounded-full transition-[width] duration-75"
+                        style={{ width: `${barWidth}%` }}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        )}
+        </div>
+      </div>
+
+      {/* Activity Chapter Strip Below Frame */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-4">
+        {QATAR_REEL_CLIPS.map((clip, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <button
+              key={clip.src}
+              type="button"
+              onClick={() => goToClip(idx)}
+              className={`px-3 py-2.5 rounded-xl border text-left transition-all ${
+                isActive
+                  ? 'bg-[#601934] border-[#F1A825] text-white shadow-lg scale-[1.02]'
+                  : 'bg-white/90 hover:bg-white border-amber-300/40 hover:border-amber-400 text-slate-700 shadow-sm'
+              }`}
+            >
+              <span
+                className={`block text-[10px] font-bold uppercase tracking-wider ${
+                  isActive ? 'text-amber-300' : 'text-qatar-maroon'
+                }`}
+              >
+                0{idx + 1} • {clip.badge}
+              </span>
+              <span className="block font-serif text-xs font-bold mt-0.5 line-clamp-1">
+                {clip.title}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -73,7 +310,7 @@ const ShowcaseVideoCard: React.FC<ShowcaseVideoCardProps> = ({
 
 export const HomePage: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { featuredTours, tours, categories, loading } = useSelector(
+  const { featuredTours, tours, loading } = useSelector(
     (state: RootState) => state.tours
   );
 
@@ -149,40 +386,6 @@ export const HomePage: React.FC = () => {
   const transferServices = (tours || []).filter(
     (t) => t.category?.slug === 'car-rentals-and-transfers'
   );
-
-  // Gallery items - Real authentic Imperial Tours Qatar photography
-  const galleryItems = [
-    {
-      title: 'Majestic Desert Dunes',
-      subtitle: 'Inland Sea & Singing Dunes',
-      image: '/tours/half-day-desert-safari.jpg',
-    },
-    {
-      title: 'West Bay Doha Skyline',
-      subtitle: 'Modern Architecture & Waterfront',
-      image: '/tours/city-tour-speedboat.jpg',
-    },
-    {
-      title: 'Traditional Wooden Dhow',
-      subtitle: 'Heritage Sailing on Doha Bay',
-      image: '/tours/dhow-cruise-tour.jpg',
-    },
-    {
-      title: 'National Museum of Qatar',
-      subtitle: 'Desert Rose Architectural Marvel',
-      image: '/tours/museum-tour.jpg',
-    },
-    {
-      title: 'Al Thakira Mangroves',
-      subtitle: 'Eco-Kayaking Waterways',
-      image: '/tours/kayaking-tour-2.jpg',
-    },
-    {
-      title: 'Arabian Gulf Watersports',
-      subtitle: 'Safliya Island & Adrenaline Adventures',
-      image: '/tours/water-sports-tour.jpg',
-    },
-  ];
 
   // Why choose ITQ pillars styled with refined Qatari luxury hospitality icons
   const whyChooseUs = [
@@ -564,87 +767,32 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 3: POPULAR TOUR CATEGORIES */}
-      <section className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-amber-200/50">
-        {/* Desert Pattern Wallpaper Background */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/categories-bg.jpg"
-            alt="Qatar Desert Heritage Background"
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Subtle warm overlay to blend seamlessly with hero and surrounding sections */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FCDAB4]/60 via-transparent to-[#FCDAB4]/70 pointer-events-none" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-widest text-qatar-maroon bg-white/70 px-3.5 py-1 rounded-full border border-qatar-maroon/20 shadow-sm inline-block">
-              Curated Experiences
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-3 drop-shadow-sm">
-              Popular Tour Categories
-            </h2>
-            <div className="w-20 h-1 bg-gold-500 mx-auto mt-4 rounded-full" />
-            <p className="text-sm text-slate-800 font-medium mt-4 max-w-xl mx-auto">
-              Select from our signature travel styles across Qatar’s coastal cities, inland seas, and golden sands.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(categories || [])
-              .filter((cat) => cat.slug !== 'adventure-activities' && !cat.name.toLowerCase().includes('adventure activities'))
-              .map((cat) => (
-              <Link
-                key={cat.id}
-                to={`/tours/category/${cat.slug}`}
-                className="group relative h-72 rounded-2xl overflow-hidden shadow-xl border-2 border-white/80 hover:border-yellow-400 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5"
-              >
-                <img
-                  src={cat.image || '/tours/half-day-desert-safari.jpg'}
-                  alt={cat.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 group-hover:via-black/50 transition-colors" />
-
-                <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-gold-400">
-                    Category
-                  </span>
-                  <h3 className="font-serif text-2xl font-bold text-white group-hover:text-gold-300 transition mt-1">
-                    {cat.name}
-                  </h3>
-                  <p className="text-xs text-slate-300 mt-2 line-clamp-2">
-                    {cat.description}
-                  </p>
-                  <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-gold-400 group-hover:translate-x-1 transition-transform">
-                    <span>Explore Packages</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION: CAR RENTALS AND TRANSFERS */}
+      {/* SECTION 3: TRANSPORTATION & PRIVATE CHAUFFEUR OPTIONS */}
       {transferServices.length > 0 && (
-        <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] border-b border-amber-200/50">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <section className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-amber-200/50 bg-[#FAF9F6]">
+          {/* Subtle Desert Heritage Pattern Backdrop */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src="/categories-bg.jpg"
+              alt="Qatar Desert Heritage Background"
+              className="w-full h-full object-cover object-center opacity-45"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#FAF9F6]/80 via-[#FAF9F6]/65 to-[#FAF9F6]/85 pointer-events-none" />
+          </div>
+
+          <div className="relative z-10 max-w-7xl mx-auto">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 bg-white/85 backdrop-blur-md px-8 py-6 rounded-3xl border border-white/90 shadow-xl">
               <div>
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-qatar-maroon/10 border border-qatar-maroon/20 text-qatar-maroon text-xs font-bold uppercase tracking-widest mb-3">
                   <Car className="w-3.5 h-3.5" />
                   <span>VIP Ground Transport</span>
                 </div>
                 <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
-                  Car Rentals &amp; Transfers
+                  Transportation Options
                 </h2>
                 <div className="w-20 h-1 bg-gold-500 mt-3 rounded-full" />
                 <p className="text-sm text-slate-600 mt-3 max-w-2xl">
-                  Seamless Hamad International Airport (DOH) pick up &amp; drop off services and private chauffeur-driven luxury SUVs tailored to your itinerary.
+                  Seamless Hamad International Airport (DOH) pick up &amp; drop off, flexible hourly bookings, and all-day private chauffeur services across Qatar.
                 </p>
               </div>
 
@@ -687,15 +835,8 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          {/* Luxury 6-Video Showcase: 3 Top, 3 Down (3x2 Grid) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <ShowcaseVideoCard src="/14326077_3840_2160_30fps.mp4" />
-            <ShowcaseVideoCard src="/qatar-experience-2.mp4" />
-            <ShowcaseVideoCard src="/qatar-experience-3.mp4" />
-            <ShowcaseVideoCard src="/qatar-experience-4.mp4" />
-            <ShowcaseVideoCard src="/qatar-experience-5.mp4" />
-            <ShowcaseVideoCard src="/qatar-experience-6.mp4" />
-          </div>
+          {/* Single-Frame Luxury Cinematic Activity Showreel */}
+          <CinematicReelPlayer />
 
           {/* Three Feature Highlights Under Video */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
@@ -733,22 +874,21 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION 4: WHY CHOOSE IMPERIAL TOURS QATAR? */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-y border-amber-500/25 bg-[#120A10]">
-        {/* Full-width Golden Dunes Sunset Background with rich Arabian twilight veil */}
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-y border-amber-200/60">
+        {/* Full-width Qatar Beach & Skyline Background - Vibrant, clean, and fully visible */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/why-choose-bg.jpg"
-            alt="Qatar Golden Desert Dunes Sunset"
-            className="w-full h-full object-cover object-center opacity-45 scale-105"
+            src="/gallery-bg.jpg"
+            alt="Qatar Beach and Skyline Heritage Background"
+            className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0E070D]/85 via-[#1B0D16]/65 to-[#0E070D]/90 pointer-events-none" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[420px] bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF9F6]/35 via-transparent to-[#FAF9F6]/35 pointer-events-none" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
           {/* Editorial Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-amber-300 bg-amber-400/10 px-4 py-1.5 rounded-full border border-amber-400/30 backdrop-blur-md shadow-sm">
+          <div className="text-center max-w-2xl mx-auto mb-14 bg-[#160D14]/90 backdrop-blur-xl px-8 py-7 rounded-3xl border border-amber-400/30 shadow-2xl">
+            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-amber-300 bg-amber-400/10 px-4 py-1.5 rounded-full border border-amber-400/30 shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               <span>The ITQ Distinction</span>
             </span>
@@ -760,7 +900,7 @@ export const HomePage: React.FC = () => {
               <span className="w-2 h-2 rotate-45 bg-[#F1A825] shadow-[0_0_10px_rgba(241,168,37,0.8)]" />
               <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-amber-400/80" />
             </div>
-            <p className="text-sm sm:text-base text-slate-200/90 font-normal mt-4 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-200/95 font-normal mt-4 leading-relaxed">
               We hold ourselves to the highest standards of luxury hospitality, vehicle safety, and local cultural authenticity.
             </p>
           </div>
@@ -772,7 +912,7 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={feature.num}
-                  className="group relative p-7 sm:p-8 rounded-2xl bg-[#160D14]/75 hover:bg-[#1E1019]/90 backdrop-blur-xl border border-white/15 hover:border-amber-400/60 shadow-[0_18px_45px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_55px_rgba(241,168,37,0.16)] transition-all duration-300 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between"
+                  className="group relative p-7 sm:p-8 rounded-2xl bg-[#160D14]/90 hover:bg-[#1E1019]/95 backdrop-blur-xl border border-amber-300/25 hover:border-amber-400/70 shadow-[0_18px_45px_rgba(0,0,0,0.35)] hover:shadow-[0_22px_55px_rgba(241,168,37,0.22)] transition-all duration-300 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between"
                 >
                   {/* Top gold hairline shimmer */}
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/40 to-transparent group-hover:via-[#F1A825] transition-all duration-500" />
@@ -814,62 +954,6 @@ export const HomePage: React.FC = () => {
                 </div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: QATAR EXPERIENCES GALLERY */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden text-slate-900 border-y border-slate-200">
-        {/* Beach & Skyline Background - Vibrant, clean, and fully visible */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/gallery-bg.jpg"
-            alt="Qatar Beach and Skyline Heritage Background"
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Subtle gradient feather at the top and bottom borders only */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF9F6]/40 via-transparent to-[#FAF9F6]/40 pointer-events-none" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-14 bg-white/85 backdrop-blur-md px-6 py-5 rounded-3xl border border-white/90 shadow-xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-qatar-maroon bg-white/95 px-3.5 py-1 rounded-full border border-qatar-maroon/20 shadow-sm inline-block">
-              Visual Splendor
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2 drop-shadow-sm">
-              Qatar Experiences Gallery
-            </h2>
-            <div className="w-20 h-1 bg-yellow-500 mx-auto mt-3 rounded-full" />
-            <p className="text-sm text-slate-800 font-medium mt-3 max-w-xl mx-auto">
-              A glimpse into Qatar’s desert dunes, Doha skyline, traditional dhow boats, museums, beaches, and mangrove wetlands.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {galleryItems.map((item, idx) => (
-              <div
-                key={idx}
-                className="group relative h-64 rounded-2xl overflow-hidden border-2 border-white/90 shadow-xl hover:border-yellow-400 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5"
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
-
-                <div className="absolute bottom-4 left-4 right-4 text-white z-10">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-yellow-300 flex items-center gap-1 drop-shadow">
-                    <MapPin className="w-3 h-3 text-yellow-400" />
-                    {item.subtitle}
-                  </span>
-                  <h4 className="font-serif text-base sm:text-lg font-bold text-white mt-1 drop-shadow">
-                    {item.title}
-                  </h4>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

@@ -3846,22 +3846,22 @@ export const FALLBACK_TOURS: Tour[] = ([
   },
   {
     "id": "2cbfe3f4-d93e-4773-a850-031004a8924d",
-    "title": "Airport Pick Up & Drop Off Service",
-    "slug": "airport-pickup-and-dropoff-service",
-    "shortDesc": "Private 24/7 VIP airport pick up and drop off at Hamad International Airport (DOH) with uniformed chauffeur and luggage assistance.",
-    "description": "Arrive or depart Qatar in effortless comfort with our private Hamad International Airport (DOH) pick up and drop off service. Your professional uniformed chauffeur meets you directly at the arrivals hall with a personalized name board, assists with all luggage, and escorts you in a spotless luxury SUV, executive sedan, or VIP van directly to your Doha hotel, residence, or business venue. Complimentary flight tracking ensures we are always on time—even if your flight arrives early or is delayed.",
+    "title": "Airport Pick Up",
+    "slug": "airport-pickup-service",
+    "shortDesc": "Private 24/7 VIP airport pick up at Hamad International Airport (DOH) with uniformed chauffeur, flight tracking, and luggage assistance.",
+    "description": "Arrive in Qatar in effortless comfort with our private Hamad International Airport (DOH) pick up service. Your professional uniformed chauffeur meets you directly at the arrivals hall with a personalized name board, assists with all luggage, and escorts you in a spotless luxury SUV, executive sedan, or VIP van straight to your Doha hotel, residence, or business venue. Complimentary flight tracking ensures we are always waiting—even if your flight arrives early or is delayed.",
     "duration": "24/7 On-Demand",
-    "availability": "24/7 (All Flight Arrivals & Departures)",
+    "availability": "24/7 (All Flight Arrivals)",
     "categoryId": "2692fbdf-b753-4bce-870e-40d69fe023f0",
     "coverImage": "/tours/airport-pickup-service.jpg",
     "isActive": true,
-    "isFeatured": true,
+    "isFeatured": false,
     "sortOrder": 26,
     "pricingType": "custom_quote",
     "minPersons": 1,
     "maxPersons": 7,
     "createdAt": "2026-12-03T05:19:34.236Z",
-    "updatedAt": "2026-12-03T05:19:34.236Z",
+    "updatedAt": "2026-12-07T10:30:00.000Z",
     "category": {
       "id": "2692fbdf-b753-4bce-870e-40d69fe023f0",
       "name": "Car Rentals and Transfers",
@@ -3878,7 +3878,7 @@ export const FALLBACK_TOURS: Tour[] = ([
       {
         "id": "db5c0d88-6cb4-4aa6-a85c-d8447b645a91",
         "tourId": "2cbfe3f4-d93e-4773-a850-031004a8924d",
-        "item": "24/7 Hamad International Airport (DOH) meet & greet",
+        "item": "24/7 Hamad International Airport (DOH) arrival meet & greet",
         "sortOrder": 0
       },
       {
@@ -3898,18 +3898,6 @@ export const FALLBACK_TOURS: Tour[] = ([
         "tourId": "2cbfe3f4-d93e-4773-a850-031004a8924d",
         "item": "Luxury 4x4 SUV, executive sedan, or VIP van",
         "sortOrder": 3
-      },
-      {
-        "id": "624a0c17-9753-4269-9f7b-dbcc6ebff5ac",
-        "tourId": "2cbfe3f4-d93e-4773-a850-031004a8924d",
-        "item": "Chilled bottled water & onboard Wi-Fi",
-        "sortOrder": 4
-      },
-      {
-        "id": "e455b9b2-e45f-47bb-835c-1cba55691c87",
-        "tourId": "2cbfe3f4-d93e-4773-a850-031004a8924d",
-        "item": "Comprehensive passenger insurance & fuel",
-        "sortOrder": 5
       }
     ],
     "exclusions": [],
@@ -3935,23 +3923,179 @@ export const FALLBACK_TOURS: Tour[] = ([
     ]
   },
   {
-    "id": "a2a790b7-76d5-4684-acbd-b7a2d26ad88e",
-    "title": "Private Car Rental With Driver",
-    "slug": "private-car-rental-with-driver",
-    "shortDesc": "Executive chauffeur-driven luxury SUVs, sedans, and VIP vans for business travel, city sightseeing, and full-day charters in Doha.",
-    "description": "Enjoy complete flexibility and VIP comfort across Qatar with our Private Car Rental With Driver service. Ideal for corporate delegations, diplomatic visits, family sightseeing, or shopping excursions across Doha, Lusail, and The Pearl. Choose from our fleet of latest-model black Toyota Land Cruisers, luxury executive sedans, and spacious VIP vans—all driven by courteous, English- and Arabic-speaking licensed chauffeurs available by the hour, half-day, full-day, or multi-day charter.",
-    "duration": "Half-Day / Full-Day / Custom",
-    "availability": "Daily (Flexible Hourly & Multi-Day Charters)",
+    "id": "6f8a2c11-4b22-4c9a-9f12-8b9a1e31d101",
+    "title": "Airport Drop Off",
+    "slug": "airport-dropoff-service",
+    "shortDesc": "Punctual door-to-terminal departure transfer from any Doha hotel or residence straight to Hamad International Airport (DOH).",
+    "description": "Travel to the airport completely stress-free with our dedicated Airport Drop Off service. Your chauffeur arrives ahead of schedule at your Doha, Lusail, or Pearl hotel, residence, or office, handles all luggage with care, and delivers you smoothly right to the Hamad International Airport (DOH) departure terminal in complete comfort.",
+    "duration": "24/7 On-Demand",
+    "availability": "24/7 (All Flight Departures)",
     "categoryId": "2692fbdf-b753-4bce-870e-40d69fe023f0",
-    "coverImage": "/tours/private-car-rental.jpg",
+    "coverImage": "/tours/airport-pickup-service-2.jpg",
     "isActive": true,
-    "isFeatured": true,
+    "isFeatured": false,
     "sortOrder": 27,
     "pricingType": "custom_quote",
     "minPersons": 1,
     "maxPersons": 7,
+    "createdAt": "2026-12-07T10:30:00.000Z",
+    "updatedAt": "2026-12-07T10:30:00.000Z",
+    "category": {
+      "id": "2692fbdf-b753-4bce-870e-40d69fe023f0",
+      "name": "Car Rentals and Transfers",
+      "slug": "car-rentals-and-transfers",
+      "description": "Seamless Hamad International Airport transfers, luxury SUVs, and private chauffeur-driven rentals across Qatar",
+      "image": "/tours/airport-pickup-service.jpg",
+      "sortOrder": 6,
+      "isActive": true,
+      "createdAt": "2026-12-03T05:19:34.213Z",
+      "updatedAt": "2026-12-03T05:19:34.213Z"
+    },
+    "pricingTiers": [],
+    "inclusions": [
+      {
+        "id": "71b3e45f-22a1-4c9d-9a01-1234567890a1",
+        "tourId": "6f8a2c11-4b22-4c9a-9f12-8b9a1e31d101",
+        "item": "Punctual hotel, home, or office pickup across Doha & Lusail",
+        "sortOrder": 0
+      },
+      {
+        "id": "71b3e45f-22a1-4c9d-9a01-1234567890a2",
+        "tourId": "6f8a2c11-4b22-4c9a-9f12-8b9a1e31d101",
+        "item": "Direct drop-off at Hamad International Airport (DOH) departures",
+        "sortOrder": 1
+      },
+      {
+        "id": "71b3e45f-22a1-4c9d-9a01-1234567890a3",
+        "tourId": "6f8a2c11-4b22-4c9a-9f12-8b9a1e31d101",
+        "item": "Spacious luggage capacity & porter assistance",
+        "sortOrder": 2
+      },
+      {
+        "id": "71b3e45f-22a1-4c9d-9a01-1234567890a4",
+        "tourId": "6f8a2c11-4b22-4c9a-9f12-8b9a1e31d101",
+        "item": "Chilled bottled water, Wi-Fi & full passenger insurance",
+        "sortOrder": 3
+      }
+    ],
+    "exclusions": [],
+    "addons": [],
+    "itineraryItems": [],
+    "images": [
+      {
+        "id": "82c4f56a-33b2-4d0e-8b12-1234567890b1",
+        "tourId": "6f8a2c11-4b22-4c9a-9f12-8b9a1e31d101",
+        "url": "/tours/airport-pickup-service-2.jpg",
+        "alt": "VIP luxury SUV and Mercedes van fleet at Doha airport departure terminal",
+        "sortOrder": 0,
+        "createdAt": "2026-12-07T10:30:00.000Z"
+      },
+      {
+        "id": "82c4f56a-33b2-4d0e-8b12-1234567890b2",
+        "tourId": "6f8a2c11-4b22-4c9a-9f12-1234567890b2",
+        "url": "/tours/airport-pickup-service.jpg",
+        "alt": "Chauffeur assisting passengers at Hamad International Airport Doha",
+        "sortOrder": 1,
+        "createdAt": "2026-12-07T10:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "9a4b7d22-5c33-4e1f-8c23-9c0b2f42e202",
+    "title": "Hourly Booking",
+    "slug": "hourly-booking",
+    "shortDesc": "Flexible chauffeur-driven executive sedans, luxury SUVs, and VIP vans booked by the hour for meetings, shopping, or quick Doha trips.",
+    "description": "Enjoy on-demand convenience across Doha with our Hourly Booking chauffeur service. Perfect for executive business meetings, diplomatic appointments, luxury mall shopping at Place Vendôme or Alhazm, or dining transfers—your dedicated vehicle and bilingual chauffeur remain on standby for as many hours as you need.",
+    "duration": "Flexible Hourly",
+    "availability": "Daily (Minimum 2 Hours / Custom)",
+    "categoryId": "2692fbdf-b753-4bce-870e-40d69fe023f0",
+    "coverImage": "/tours/private-car-rental-2.jpg",
+    "isActive": true,
+    "isFeatured": false,
+    "sortOrder": 28,
+    "pricingType": "custom_quote",
+    "minPersons": 1,
+    "maxPersons": 7,
+    "createdAt": "2026-12-07T10:30:00.000Z",
+    "updatedAt": "2026-12-07T10:30:00.000Z",
+    "category": {
+      "id": "2692fbdf-b753-4bce-870e-40d69fe023f0",
+      "name": "Car Rentals and Transfers",
+      "slug": "car-rentals-and-transfers",
+      "description": "Seamless Hamad International Airport transfers, luxury SUVs, and private chauffeur-driven rentals across Qatar",
+      "image": "/tours/airport-pickup-service.jpg",
+      "sortOrder": 6,
+      "isActive": true,
+      "createdAt": "2026-12-03T05:19:34.213Z",
+      "updatedAt": "2026-12-03T05:19:34.213Z"
+    },
+    "pricingTiers": [],
+    "inclusions": [
+      {
+        "id": "93d5a67b-44c3-4e1f-9c23-2345678901c1",
+        "tourId": "9a4b7d22-5c33-4e1f-8c23-9c0b2f42e202",
+        "item": "Dedicated English & Arabic-speaking chauffeur on standby",
+        "sortOrder": 0
+      },
+      {
+        "id": "93d5a67b-44c3-4e1f-9c23-2345678901c2",
+        "tourId": "9a4b7d22-5c33-4e1f-9c23-9c0b2f42e202",
+        "item": "Choice of Executive Sedan, Luxury 4x4 SUV, or VIP Van",
+        "sortOrder": 1
+      },
+      {
+        "id": "93d5a67b-44c3-4e1f-9c23-2345678901c3",
+        "tourId": "9a4b7d22-5c33-4e1f-9c23-9c0b2f42e202",
+        "item": "Unlimited stops within Doha, West Bay, Lusail & The Pearl",
+        "sortOrder": 2
+      },
+      {
+        "id": "93d5a67b-44c3-4e1f-9c23-2345678901c4",
+        "tourId": "9a4b7d22-5c33-4e1f-9c23-9c0b2f42e202",
+        "item": "Fuel, parking fees, bottled water & onboard Wi-Fi",
+        "sortOrder": 3
+      }
+    ],
+    "exclusions": [],
+    "addons": [],
+    "itineraryItems": [],
+    "images": [
+      {
+        "id": "94e6b78c-55d4-4f2a-9d34-2345678901d1",
+        "tourId": "9a4b7d22-5c33-4e1f-8c23-9c0b2f42e202",
+        "url": "/tours/private-car-rental-2.jpg",
+        "alt": "Executive black Mercedes-Benz S-Class luxury chauffeur vehicle for hourly booking",
+        "sortOrder": 0,
+        "createdAt": "2026-12-07T10:30:00.000Z"
+      },
+      {
+        "id": "94e6b78c-55d4-4f2a-9d34-2345678901d2",
+        "tourId": "9a4b7d22-5c33-4e1f-8c23-9c0b2f42e202",
+        "url": "/tours/private-car-rental.jpg",
+        "alt": "Luxury black Toyota Land Cruiser 300 available for hourly chauffeur charter",
+        "sortOrder": 1,
+        "createdAt": "2026-12-07T10:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "a2a790b7-76d5-4684-acbd-b7a2d26ad88e",
+    "title": "All Day Bookings",
+    "slug": "all-day-bookings",
+    "shortDesc": "Full-day private luxury SUV, sedan, or VIP van charter with dedicated chauffeur for sightseeing, corporate events, or family travel.",
+    "description": "Explore all of Qatar at your own pace with our All Day Bookings service. Whether you need full-day executive mobility for corporate delegations, VIP guests, or a custom family itinerary covering Doha, Al Wakrah, Al Khor, and Dukhan, your private chauffeur and latest-model luxury vehicle remain exclusively at your disposal all day.",
+    "duration": "Full Day (8–12 Hours)",
+    "availability": "Daily (Full-Day & Multi-Day Charters)",
+    "categoryId": "2692fbdf-b753-4bce-870e-40d69fe023f0",
+    "coverImage": "/tours/private-car-rental.jpg",
+    "isActive": true,
+    "isFeatured": false,
+    "sortOrder": 29,
+    "pricingType": "custom_quote",
+    "minPersons": 1,
+    "maxPersons": 7,
     "createdAt": "2026-12-03T05:19:34.261Z",
-    "updatedAt": "2026-12-03T05:19:34.261Z",
+    "updatedAt": "2026-12-07T10:30:00.000Z",
     "category": {
       "id": "2692fbdf-b753-4bce-870e-40d69fe023f0",
       "name": "Car Rentals and Transfers",
@@ -3968,7 +4112,7 @@ export const FALLBACK_TOURS: Tour[] = ([
       {
         "id": "ffb6bc0f-0d22-4d1a-9fbe-b1d8d030ab87",
         "tourId": "a2a790b7-76d5-4684-acbd-b7a2d26ad88e",
-        "item": "Dedicated English-speaking professional chauffeur",
+        "item": "Full-day dedicated licensed chauffeur & private vehicle",
         "sortOrder": 0
       },
       {
@@ -3980,20 +4124,14 @@ export const FALLBACK_TOURS: Tour[] = ([
       {
         "id": "52eca9b9-0076-4391-a7a2-67181518b6ff",
         "tourId": "a2a790b7-76d5-4684-acbd-b7a2d26ad88e",
-        "item": "Flexible pickup anywhere in Doha, Lusail, or hotels",
+        "item": "Custom itinerary across Doha, Lusail & anywhere in Qatar",
         "sortOrder": 2
       },
       {
         "id": "bd9e9a11-7f83-4d10-8319-e77db0ad0bf8",
         "tourId": "a2a790b7-76d5-4684-acbd-b7a2d26ad88e",
-        "item": "Fuel, parking fees & comprehensive insurance included",
+        "item": "Fuel, parking fees, chilled bottled water & passenger insurance",
         "sortOrder": 3
-      },
-      {
-        "id": "36f14e5a-9b08-4bc9-adec-476fabc7b4a7",
-        "tourId": "a2a790b7-76d5-4684-acbd-b7a2d26ad88e",
-        "item": "Chilled bottled water & refreshing towels",
-        "sortOrder": 4
       }
     ],
     "exclusions": [],
@@ -4004,7 +4142,7 @@ export const FALLBACK_TOURS: Tour[] = ([
         "id": "5b98be51-2378-4652-bf64-01ac3ed46566",
         "tourId": "a2a790b7-76d5-4684-acbd-b7a2d26ad88e",
         "url": "/tours/private-car-rental.jpg",
-        "alt": "Luxury black Toyota Land Cruiser 300 available with private chauffeur in Doha",
+        "alt": "Luxury black Toyota Land Cruiser 300 available for all-day charter in Qatar",
         "sortOrder": 0,
         "createdAt": "2026-12-03T05:19:34.261Z"
       },
